@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سایت دانلود فایل</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    direction:rtl;
+    background:#f1f3f6;
+}
+
+/* هدر */
+header{
+    background:linear-gradient(135deg,#1e88e5,#0d47a1);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* سرچ */
+.search{
+    padding:10px;
+    text-align:center;
+}
+
+.search input{
+    width:90%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+/* پنل */
+.panel{
+    background:white;
+    margin:10px;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.panel input{
+    width:95%;
+    padding:10px;
+    margin:5px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.panel button{
+    width:100%;
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+/* دسته بندی */
+.cats{
+    text-align:center;
+    margin:10px;
+}
+
+.cats button{
+    padding:8px 12px;
+    margin:5px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    cursor:pointer;
+}
+
+/* فایل ها */
+.container{
+    padding:10px;
+}
+
+.file{
+    background:white;
+    margin:10px 0;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.file h3{
+    margin:0;
+}
+
+.file p{
+    color:#666;
+}
+
+.file a{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 15px;
+    background:#1e88e5;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+/* مخفی */
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📥 دانلود سنتر حرفه‌ای</h1>
+<p>دانلود فایل‌های رایگان</p>
+</header>
+
+<!-- سرچ -->
+<div class="search">
+<input id="search" placeholder="جستجوی فایل...">
+</div>
+
+<!-- پنل -->
+<div class="panel">
+<h3>➕ افزودن فایل جدید</h3>
+
+<input id="name" placeholder="نام فایل">
+<input id="desc" placeholder="توضیحات فایل">
+<input id="link" placeholder="لینک دانلود (Google Drive یا مستقیم)">
+
+<button onclick="addFile()">افزودن فایل</button>
+</div>
+
+<!-- دسته بندی -->
+<div class="cats">
+<button onclick="filter('all')">همه</button>
+<button onclick="filter('edu')">آموزش</button>
+<button onclick="filter('font')">فونت</button>
+<button onclick="filter('img')">عکس</button>
+</div>
+
+<!-- فایل ها -->
+<div class="container" id="box">
+
+<div class="file edu">
+<h3>آموزش HTML</h3>
+<p>فایل PDF کامل HTML</p>
+<a href="https://drive.google.com" target="_blank">دانلود</a>
+</div>
+
+</div>
+
+<script>
+
+// ➕ افزودن فایل
+function addFile(){
+
+let name=document.getElementById("name").value;
+let desc=document.getElementById("desc").value;
+let link=document.getElementById("link").value;
+
+if(!name || !link){
+alert("نام و لینک اجباری است");
+return;
+}
+
+let box=document.getElementById("box");
+
+let div=document.createElement("div");
+div.className="file";
+
+div.innerHTML=`
+<h3>${name}</h3>
+<p>${desc}</p>
+<a href="${link}" target="_blank">دانلود</a>
+`;
+
+box.prepend(div);
+
+// پاک کردن input
+document.getElementById("name").value="";
+document.getElementById("desc").value="";
+document.getElementById("link").value="";
+}
+
+// 🔍 سرچ
+document.getElementById("search").addEventListener("keyup",function(){
+let value=this.value.toLowerCase();
+let files=document.querySelectorAll(".file");
+
+files.forEach(f=>{
+f.style.display=f.innerText.toLowerCase().includes(value)?"block":"none";
+});
+});
+
+// 📂 فیلتر
+function filter(cat){
+let files=document.querySelectorAll(".file");
+
+files.forEach(f=>{
+if(cat=="all"){
+f.style.display="block";
+}else{
+f.style.display=f.classList.contains(cat)?"block":"none";
+}
+});
+}
+
+</script>
+
+</body>
+</html>
